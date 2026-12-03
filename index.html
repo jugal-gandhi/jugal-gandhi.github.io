@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jugal Gandhi, PhD</title>
-<meta name="description" content="Jugal Gandhi is a PhD candidate under AcSIR at CSIR-CEERI Pilani. His research includes developing hardware security techniques and architectures for trustworthy IC design.">
+<meta name="description" content="Jugal Gandhi is a PhD candidate (thesis submitted) at AcSIR and a Project Associate-II in the VLSI Design Lab, CSIR-CEERI, Pilani. His research develops hardware security techniques and architectures for trustworthy IC design.">
 <meta name="author" content="Jugal Gandhi">
 <meta property="og:title" content="Jugal Gandhi | Hardware Security Research">
-<meta property="og:description" content="Logic locking, oracle-less attacks, and CAD-integrated obfuscation for trustworthy integrated circuits.">
+<meta property="og:description" content="Logic locking attacks and defenses, post-quantum cryptographic hardware, PUFs, and CAD-integrated obfuscation for trustworthy integrated circuits.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f0f2f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)">
@@ -437,6 +437,7 @@ a.pub:hover .pub-ext { color: var(--accent); }
 .plain-list li { position: relative; padding-left: 16px; font-size: .9rem; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
 .plain-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 1px; background: var(--accent); }
 .plain-list li::after { content: ''; position: absolute; left: 5px; top: calc(.62em - 3px); width: 1px; height: 7px; background: var(--accent); }
+.two-col.quad { grid-template-columns: repeat(auto-fit,minmax(min(100%,380px),1fr)); }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 14px; }
 
 /* Endorsements: native scroll-snap (zero JS animation cost) */
@@ -620,7 +621,8 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
   <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.01M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 11.7V16c0 1.3 2.7 3 6 3s6-1.7 6-3v-4.3M22 9.5V14"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.6 10.2V16.4M8.6 7.6v.01M11.4 16.4V7.8h2.2a4.3 4.3 0 0 1 0 8.6z"/></symbol>
+  <symbol id="i-mail"viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-cv" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 8.5h2"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
@@ -706,13 +708,14 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
     <div class="profile-wrap" id="profileWrap"><img src="images/Jugal.png" alt="Portrait of Jugal Gandhi" class="profile-img" width="132" height="132" decoding="async" fetchpriority="high"></div>
     <div class="sidebar-id">
       <h1 class="sidebar-name">Jugal Gandhi</h1>
-      <p class="sidebar-role" id="sidebarSub" aria-label="Hardware security researcher, PhD Candidate">Hardware security researcher | PhD Candidate</p>
+      <p class="sidebar-role" id="sidebarSub" aria-label="PhD Candidate, thesis submitted, Hardware Security">PhD Candidate (Thesis Submitted) | Hardware Security</p>
     </div>
     <div class="social-links">
       <a href="https://github.com/jugal-gandhi" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
       <a href="https://www.linkedin.com/in/jugal-gandhi-2278b9131/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
       <a href="mailto:jugal.gandhi@csir.res.in" title="Email" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
       <a href="https://scholar.google.com/citations?hl=en&user=DcUy7NUAAAAJ&view_op=list_works&sortby=pubdate" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg class="ic"><use href="#i-scholar"/></svg></a>
+      <a href="https://orcid.org/0000-0001-8720-1582" target="_blank" rel="noopener" title="ORCID" aria-label="ORCID"><svg class="ic"><use href="#i-orcid"/></svg></a>
       <a href="resume.pdf" target="_blank" rel="noopener" title="Curriculum vitae" aria-label="Curriculum vitae"><svg class="ic"><use href="#i-cv"/></svg></a>
     </div>
     <button class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="navMenu"><svg class="ic"><use href="#i-menu"/></svg><span>Menu</span></button>
@@ -748,7 +751,8 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
 
       <!-- <h3 class="about-sub rv">Research</h3> -->
       <div class="prose rv">
-        <p>My research interests lie at the intersection of hardware security, VLSI design, and cryptographic hardware. My research intrest includes developing hardware security techniques and architectures for trustworthy IC design. My work studies both the attack side and the defense side of this problem.</p>
+        <p>I am a PhD candidate in hardware security at AcSIR, and I submitted my doctoral thesis in December 2026. I work as a Project Associate-II in the VLSI Design Lab, CSIR-CEERI, Pilani. My doctoral research develops logic locking attack frameworks and defense architectures for hardware IP protection in untrusted IC supply chains.</p>
+        <p>My published work covers security integration frameworks, post-quantum cryptographic hardware, GNN-guided and SAT-based attacks, and generative ML-based locking. It also covers physical unclonable functions and NPU inference. I have hands-on experience in RTL-to-GDSII implementation and FPGA prototyping on 28–180 nm CMOS nodes.</p>
         <!-- <p>On the attack side, I developed ULTRON, an oracle-less structural attack on locked netlists. On the defense side, I proposed <a href="https://ieeexplore.ieee.org/abstract/document/10900634" target="_blank" rel="noopener">SHAKTI</a> and <a href="https://ieeexplore.ieee.org/abstract/document/11043665" target="_blank" rel="noopener">DyLock</a> at the gate level. I also proposed <a href="https://ieeexplore.ieee.org/abstract/document/10509927" target="_blank" rel="noopener">LOKI</a> and <a href="https://link.springer.com/chapter/10.1007/978-981-97-3756-7_16" target="_blank" rel="noopener">LightLock</a> at the register-transfer level. My framework <a href="#publications">KAVACH</a> integrates obfuscation into standard CAD flows. My thesis further covers PUF-based key generation and generative ML-guided locking insertion.</p> -->
         <!-- <p>Beyond logic locking, I contribute to posit arithmetic hardware and post-quantum cryptographic architectures. Dr. Jai Gopal Pandey supervises my doctoral research at CSIR-CEERI.</p> -->
       </div>
@@ -763,8 +767,8 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
       </div>
 
       <div class="stats rv" aria-label="Research summary">
-        <div class="stat"><b data-count="journal">6</b><span>Journal articles</span></div>
-        <div class="stat"><b data-count="conference">20</b><span>Conference papers</span></div>
+        <div class="stat"><b data-count="journal">7</b><span>Journal articles</span></div>
+        <div class="stat"><b data-count="conference">23</b><span>Conference papers</span></div>
         <div class="stat"><b data-count="patent">1</b><span>Patent filed</span></div>
         <div class="stat"><b data-years="2020">6+</b><span>Years in research</span></div>
       </div>
@@ -777,21 +781,22 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
         <article class="panel rv"><div class="edu-item">
           <div class="edu-logo"><img src="images/CEERI_Logo.png" alt="CSIR-CEERI logo" loading="lazy" decoding="async"></div>
           <div>
-            <div class="edu-degree">Doctor of Philosophy in Engineering Sciences</div>
-            <div class="meta">Academy of Scientific and Innovative Research (AcSIR), CSIR-CEERI, Pilani</div>
-            <div class="date">2022 – Present</div>
+            <div class="edu-degree">Doctor of Philosophy (Engineering)</div>
+            <div class="meta">Academy of Scientific and Innovative Research (AcSIR), VLSI Design Lab, CSIR-CEERI, Pilani</div>
+            <div class="date">Aug 2022 – Present &nbsp;|&nbsp; CGPA 9.00/10 &nbsp;|&nbsp; Thesis submitted December 2026</div>
             <p class="edu-note"><b>Thesis:</b> Hardware Security Techniques and Architectures for Trustworthy Integrated Circuit Design</p>
-            <p class="edu-note"><b>Supervisor:</b> Dr. Jai Gopal Pandey, Sr. Principal Scientist, CSIR-CEERI, Pilani</p>
+            <p class="edu-note"><b>Specialization:</b> Computer Science and Engineering / Electrical and Electronics Engineering</p>
+            <p class="edu-note"><b>Supervisor:</b> Dr. Jai Gopal Pandey, Scientist-F, CSIR-CEERI, Pilani</p>
           </div>
         </div></article>
         <article class="panel rv"><div class="edu-item">
           <div class="edu-logo"><img src="images/CEERI_Logo.png" alt="CSIR-CEERI logo" loading="lazy" decoding="async"></div>
           <div>
             <div class="edu-degree">M.Tech. in Advanced Electronics Engineering</div>
-            <div class="meta">Academy of Scientific and Innovative Research (AcSIR), CSIR-CEERI, Pilani</div>
-            <div class="date">2020 – 2022 &nbsp;|&nbsp; CGPA 9.11/10</div>
+            <div class="meta">Academy of Scientific and Innovative Research (AcSIR), VLSI Design Lab, CSIR-CEERI, Pilani</div>
+            <div class="date">Aug 2020 – Aug 2022 &nbsp;|&nbsp; CGPA 9.11/10</div>
             <p class="edu-note"><b>Thesis:</b> Trustworthy Hardware Design with Logic Locking</p>
-            <p class="edu-note"><b>Supervisor:</b> Dr. Jai Gopal Pandey, Sr. Principal Scientist, CSIR-CEERI, Pilani</p>
+            <p class="edu-note"><b>Supervisor:</b> Dr. Jai Gopal Pandey, Scientist-F, CSIR-CEERI, Pilani</p>
           </div>
         </div></article>
         <article class="panel rv"><div class="edu-item">
@@ -799,7 +804,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div>
             <div class="edu-degree">B.Tech. in Electrical Engineering</div>
             <div class="meta">Charotar University of Science and Technology (CHARUSAT)</div>
-            <div class="date">2015 – 2019 &nbsp;|&nbsp; CGPA 9.83/10 &nbsp;|&nbsp; 3rd University Rank</div>
+            <div class="date">Aug 2015 – Aug 2019 &nbsp;|&nbsp; CGPA 9.83/10 &nbsp;|&nbsp; 3rd University Rank</div>
           </div>
         </div></article>
       </div>
@@ -813,42 +818,50 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <span class="tl-mark"><svg viewBox="0 0 12 12"><use href="#i-cross"/></svg></span>
           <div class="tl-head"><span class="tl-role">Project Associate-II</span><span class="date">Aug 2026 – Present</span></div>
           <div class="meta">VLSI Design Lab, CSIR-Central Electronics Engineering Research Institute (CEERI), Pilani</div>
+          <div class="reveal-box"><div class="reveal-inner">
+          <div class="meta" style="margin-top:10px"><b>Theme:</b> Post-quantum cryptography and hardware security</div>
+          <ul>
+            <li>Reduced post-layout energy per decode by 43.7% in a posit decoder integrated into a RISC-V SoC on GF180MCU.</li>
+            <li>Achieved 98.20% MNIST accuracy at 1.09 GOPS/W with 35% lower power in a weight-stationary INT8 NPU.</li>
+            <li>Deployed a post-quantum CRYSTALS-Dilithium engine on FPGA for secure wireless communication at 3 ms latency.</li>
+          </ul>
+          </div></div>
         </article>
         <article class="tl-item panel rv">
           <span class="tl-mark"><svg viewBox="0 0 12 12"><use href="#i-cross"/></svg></span>
           <div class="tl-head"><span class="tl-role">Senior Research Fellow (GATE)</span><span class="date">Oct 2022 – Sept 2025</span></div>
-          <div class="meta">CSIR-CEERI, Pilani. Sponsored by CSIR-HRDG, Government of India</div>
+          <div class="meta">VLSI Design Lab, CSIR-CEERI, Pilani. Sponsored by CSIR-HRDG, Government of India</div>
           <div class="reveal-box"><div class="reveal-inner">
+          <div class="meta" style="margin-top:10px"><b>Theme:</b> Hardware security</div>
           <ul>
-            <li>Developed KAVACH, a CAD framework for zero-knowledge logic obfuscation. It automates security-primitive integration and adversarial evaluation on benchmark netlists and IPs.</li>
-            <li>Designed and demonstrated ULTRON, a logic locking attack with 100% key recovery on SARLock- and IOLTS-protected netlists within seconds.</li>
-            <li>Proposed DyLock, a dynamic key-based logic locking technique with below 6% overhead. It resists Boolean satisfiability and structural attacks on standard benchmarks.</li>
-            <li>Developed a resource-efficient modulo reduction unit for the number theoretic transform (NTT) in Dilithium, with improved area and logic utilization.</li>
+            <li>Developed KAVACH, a framework that automates security integration with 80% lower area-delay product overhead and improved attack resilience.</li>
+            <li>Designed an accelerated K-RED unit for Dilithium-NTT that improves the area-delay product by 14% and uses 12% fewer LUTs.</li>
+            <li>Designed DyLock, a dynamic key-based SAT-resilient locking scheme that reduces locking area overhead by 58%.</li>
           </ul>
           </div></div>
         </article>
         <article class="tl-item panel rv">
           <span class="tl-mark"><svg viewBox="0 0 12 12"><use href="#i-cross"/></svg></span>
           <div class="tl-head"><span class="tl-role">Junior Research Fellow (GATE)</span><span class="date">Sept 2020 – Sept 2022</span></div>
-          <div class="meta">CSIR-CEERI, Pilani. Sponsored by CSIR-HRDG, Government of India</div>
+          <div class="meta">VLSI Design Lab, CSIR-CEERI, Pilani. Sponsored by CSIR-HRDG, Government of India</div>
           <div class="reveal-box"><div class="reveal-inner">
+          <div class="meta" style="margin-top:10px"><b>Theme:</b> Hardware security</div>
           <ul>
-            <li>Proposed the gated MUX cascade-based SHAKTI and SHAKTI+ locking schemes, with design overheads below 20% on benchmark netlists.</li>
-            <li>Demonstrated a key-aliasing effect for SHAKTI in power trace analysis.</li>
-            <li>Proposed LOKI, a lightweight key-controlled locking technique for IoT IPs with 2–5% FPGA resource overhead, validated on the GIFT cipher.</li>
-            <li>Performed a cryptanalytic evaluation of lightweight 4-bit S-boxes.</li>
+            <li>Secured lightweight crypto cores for image applications with functional obfuscation that uses 72.8% fewer FPGA slices.</li>
+            <li>Designed SHAKTI, a cascade-gated locking scheme that improves attack resilience on complex netlists with 46% lower area overhead.</li>
+            <li>Trained a GNN-based generative model for automated security integration that doubles the Hamming distance to 42%.</li>
           </ul>
           </div></div>
         </article>
         <article class="tl-item panel rv">
           <span class="tl-mark"><svg viewBox="0 0 12 12"><use href="#i-cross"/></svg></span>
-          <div class="tl-head"><span class="tl-role">Graduate Apprentice Trainee</span><span class="date">2019 – 2020</span></div>
-          <div class="meta">Space Applications Centre (SAC), ISRO, Ahmedabad</div>
+          <div class="tl-head"><span class="tl-role">Graduate Apprentice Trainee</span><span class="date">Aug 2019 – Aug 2020</span></div>
+          <div class="meta">CMG, Space Applications Centre (SAC), ISRO, Ahmedabad</div>
           <div class="reveal-box"><div class="reveal-inner">
           <ul>
-            <li>Performed load curve analysis, cost evaluation, and reduction studies for mission-critical electrical systems.</li>
-            <li>Assisted in the inspection, installation, and commissioning of oil-filled transformers.</li>
-            <li>Contributed to GIS-based utility management with NavIC for spatial asset tracking.</li>
+            <li>Analyzed the load curves of three critical facilities and identified 30% operational cost savings through data-driven planning.</li>
+            <li>Commissioned two transformers (50–150 kVA) at the SAC-ISRO main campus.</li>
+            <li>Commissioned a NavIC-based geotagged GIS system for utility asset tracking.</li>
           </ul>
           </div></div>
         </article>
@@ -869,13 +882,11 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
             </div>
           </div>
           <div>
-            <div class="skill-cat">Scripting and programming languages</div>
+            <div class="skill-cat">Scripting and high-level languages</div>
             <div class="pills">
               <span class="pill rated" tabindex="0">Python<span class="stars" aria-label=", 5 of 5"><b>★★★★★</b></span></span>
-              <span class="pill rated" tabindex="0">TCL Scripting<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
+              <span class="pill rated" tabindex="0">TCL/Tk<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
               <span class="pill rated" tabindex="0">C / Embedded C<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
-              <span class="pill rated" tabindex="0">MATLAB<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
-              <span class="pill rated" tabindex="0">Bash / Shell<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
             </div>
           </div>
           <div>
@@ -883,39 +894,95 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
             <div class="pills">
               <span class="pill rated" tabindex="0">Hardware Security<span class="stars" aria-label=", 5 of 5"><b>★★★★★</b></span></span>
               <span class="pill rated" tabindex="0">Logic Locking / Obfuscation<span class="stars" aria-label=", 5 of 5"><b>★★★★★</b></span></span>
-              <span class="pill rated" tabindex="0">Post-Quantum Cryptography<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
-              <span class="pill rated" tabindex="0">Cryptographic Hardware<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
-              <span class="pill rated" tabindex="0">Boolean SAT / UNSAT Attack<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
-              <span class="pill rated" tabindex="0">Side-Channel Analysis<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
+              <span class="pill rated" tabindex="0">Post-Quantum Cryptographic Hardware<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
+              <span class="pill rated" tabindex="0">Lightweight Cryptographic Hardware<span class="stars" aria-label=", 4 of 5"><b>★★★★</b>★</span></span>
+              <span class="pill rated" tabindex="0">SAT and Oracle-less Structural Attacks<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
+              <span class="pill rated" tabindex="0">Power Side-Channel Analysis<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
+              <span class="pill">Physical Unclonable Functions</span>
+              <span class="pill">Graph Neural Networks</span>
+              <span class="pill">Generative Models (GANs)</span>
+              <span class="pill">RISC-V</span>
+              <span class="pill">Posit Arithmetic</span>
+              <span class="pill">UVM-based Verification</span>
             </div>
           </div>
           <div>
-            <div class="skill-cat">Synopsys EDA tools</div>
-            <div class="pills"><span class="pill">Design Compiler</span><span class="pill">IC Compiler II</span><span class="pill">PrimeTime-PX</span><span class="pill">Synopsys VCS</span></div>
+            <div class="skill-cat">ASIC design EDA tools (Synopsys)</div>
+            <div class="pills">
+              <span class="pill">Design Compiler</span>
+              <span class="pill">IC Compiler II</span>
+              <span class="pill">StarRC</span>
+              <span class="pill">PrimeTime-PX</span>
+            </div>
           </div>
           <div>
-            <div class="skill-cat">FPGA and simulation tools</div>
-            <div class="pills"><span class="pill">Xilinx Vivado</span><span class="pill">Xilinx ISE</span><span class="pill">ModelSim</span><span class="pill">QuestaSim</span><span class="pill">ABC Compiler</span><span class="pill">Yosys</span></div>
+            <div class="skill-cat">ASIC design EDA tools (open-source)</div>
+            <div class="pills">
+              <span class="pill">LibreLane</span>
+              <span class="pill">Yosys</span>
+              <span class="pill">OpenROAD</span>
+              <span class="pill">OpenSTA</span>
+              <span class="pill">ABC</span>
+              <span class="pill">GF180MCU PDK</span>
+            </div>
           </div>
           <div>
-            <div class="skill-cat">FPGA prototyping platforms</div>
-            <div class="pills"><span class="pill">Zynq UltraScale+</span><span class="pill">Virtex-7</span><span class="pill">Virtex-5</span><span class="pill">Boolean Board</span></div>
+            <div class="skill-cat">FPGA, simulation, and prototyping</div>
+            <div class="pills">
+              <span class="pill">AMD Xilinx Vivado</span>
+              <span class="pill">Xilinx ISE</span>
+              <span class="pill">QuestaSim</span>
+              <span class="pill rated" tabindex="0">MATLAB<span class="stars" aria-label=", 3 of 5"><b>★★★</b>★★</span></span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-cat">FPGA prototyping boards</div>
+            <div class="pills">
+              <span class="pill">Zynq UltraScale+</span>
+              <span class="pill">Virtex-7</span>
+              <span class="pill">Virtex-5</span>
+              <span class="pill">Zybo</span>
+              <span class="pill">Boolean Board</span>
+            </div>
           </div>
           <div>
             <div class="skill-cat">VLSI / IC design flow</div>
-            <div class="pills"><span class="pill">RTL Design</span><span class="pill">Logic Synthesis</span><span class="pill">Place &amp; Route</span><span class="pill">Power Analysis</span><span class="pill">Netlist Analysis</span><span class="pill">Functional Verification</span></div>
+            <div class="pills">
+              <span class="pill">RTL Design</span>
+              <span class="pill">Logic Synthesis</span>
+              <span class="pill">Physical Design (RTL-to-GDSII)</span>
+              <span class="pill">Power Analysis</span>
+              <span class="pill">Netlist Analysis</span>
+              <span class="pill">Functional Verification</span>
+            </div>
           </div>
           <div>
-            <div class="skill-cat">Process technologies</div>
-            <div class="pills"><span class="pill">TSMC 28nm</span><span class="pill">UMC 28nm</span><span class="pill">SCL 180nm</span><span class="pill">FreePDK 45nm</span></div>
+            <div class="skill-cat">CMOS technology nodes</div>
+            <div class="pills">
+              <span class="pill">TSMC 28nm</span>
+              <span class="pill">UMC 65nm</span>
+              <span class="pill">SCL 180nm</span>
+              <span class="pill">GF180MCU</span>
+            </div>
           </div>
           <div>
-            <div class="skill-cat">AI / ML and LLM integration</div>
-            <div class="pills"><span class="pill">ML for Hardware Security</span><span class="pill">Neural Network Accelerators</span><span class="pill">GNN-guided Locking</span><span class="pill">Scikit-learn</span><span class="pill">TensorFlow (basic)</span></div>
+            <div class="skill-cat">AI / ML for hardware</div>
+            <div class="pills">
+              <span class="pill">ML for Hardware Security</span>
+              <span class="pill">NPU / CNN Accelerators</span>
+              <span class="pill">GNN-guided Locking</span>
+              <span class="pill">Scikit-learn</span>
+              <span class="pill">TensorFlow (basic)</span>
+            </div>
           </div>
           <div>
             <div class="skill-cat">Academic and documentation</div>
-            <div class="pills"><span class="pill">LaTeX Typesetting</span><span class="pill">Academic Research Writing</span><span class="pill">Patent Writing</span></div>
+            <div class="pills">
+              <span class="pill">LaTeX Typesetting</span>
+              <span class="pill">Academic Research Writing</span>
+              <span class="pill">Patent Writing</span>
+              <span class="pill">Grant Writing</span>
+            </div>
           </div>
         </div>
       </div>
@@ -939,10 +1006,28 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="badges"><span class="badge pat">Indian Patent</span></div>
           <div class="pub-title">A Unified Multi-Layer Combinational Logic Obfuscation for Securing Hardware Intellectual Properties</div>
           <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">Application No. 202611033<span class="yr">Filed 2025</span></div>
+          <div class="pub-venue">Indian Patent Application No. 202611000333<span class="yr">Filed 2026</span></div>
         </div>
 
-        <a class="pub rv" data-kind="journal" href="https://www.sciencedirect.com/science/article/pii/S0743731525001674" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1016/j.cose.2026.105185" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge">Journal Article</span><span class="badge q1">SCI Q1</span></div>
+          <div class="pub-title">KAVACH: A CAD-based Bit-Flip Obfuscation Framework for Hardware Integrity Protection</div>
+          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Nikhil Handa, Diksha Shekhawat, and Jai Gopal Pandey</div>
+          <div class="pub-venue">Computers &amp; Security<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a CAD-based framework that integrates bit-flip obfuscation into standard design flows. The framework lowers area-delay product overhead by 80% and evaluates attack resilience on benchmark netlists.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1007/s11227-026-08808-8" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge">Journal Article</span><span class="badge q2">SCI Q2</span></div>
+          <div class="pub-title">Functional Obfuscation of Lightweight Crypto Cores for Improved Security against IP Piracy</div>
+          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, Jaya Dofe, M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">The Journal of Supercomputing<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Applies functional obfuscation to lightweight crypto cores for image applications. The protected cores use 72.8% fewer FPGA slices.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1016/j.jpdc.2025.105200" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge">Journal Article</span><span class="badge q1">SCI Q1</span></div>
           <div class="pub-title">Energy and Performance Efficient NAND Flash Translation Layer Architecture for Low-latency Edge Applications</div>
@@ -951,7 +1036,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a NAND flash translation layer architecture that targets energy and performance efficiency for low-latency edge applications.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="journal" href="https://link.springer.com/article/10.1007/s12046-024-02461-8" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1007/s12046-024-02461-8" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge">Journal Article</span><span class="badge q2">SCI Q2</span></div>
           <div class="pub-title">GAN4IP: A Unified GAN and Logic Locking-based Pipeline for Hardware IP Security</div>
@@ -960,21 +1045,21 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Combines a generative adversarial network with logic locking in one pipeline for hardware IP protection.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="journal" href="https://link.springer.com/article/10.1007/s11554-024-01416-w" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1007/s11554-024-01416-w" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
-          <div class="badges"><span class="badge">Journal Article</span><span class="badge q2">SCI Q2</span></div>
+          <div class="badges"><span class="badge">Journal Article</span><span class="badge q1">SCI Q1</span></div>
           <div class="pub-title">Modeling, Hardware Architecture, and Performance Analyses of an AEAD-based Lightweight Cipher</div>
-          <div class="pub-authors">Kartik Jhawar*, <span class="me">Jugal Gandhi*</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey <em class="meta">(*equal contribution)</em></div>
+          <div class="pub-authors">Kartik Jhawar*, <span class="me">Jugal Gandhi*</span>, Diksha Shekhawat, Aniket Upadhyay, Avadh Harkishanka, Nitin Chaturvedi, M. Santosh, and Jai Gopal Pandey <em class="meta">(*equal contribution)</em></div>
           <div class="pub-venue">Journal of Real-Time Image Processing<span class="yr">2024</span></div>
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Models an authenticated encryption with associated data (AEAD) lightweight cipher and analyzes its hardware architecture and performance.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="journal" href="https://www.sciencedirect.com/science/article/pii/S0167404823001062" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="journal" href="https://doi.org/10.1016/j.cose.2023.103196" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge">Journal Article</span><span class="badge q1">SCI Q1</span></div>
           <div class="pub-title">Logic Locking for IP Security: A Comprehensive Analysis on Challenges, Techniques, and Trends</div>
           <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">Computers &amp; Security<span class="yr">2024</span></div>
+          <div class="pub-venue">Computers &amp; Security<span class="yr">2023</span></div>
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Surveys logic locking techniques, the attacks against them, open challenges, and research trends for hardware IP protection.</p></div></div>
         </a>
 
@@ -988,31 +1073,73 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
         </a>
 
         <div class="pub rv" data-kind="conference" tabindex="0">
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge rev">Accepted</span></div>
+          <div class="pub-title">RE-APUF: A Reversible Logic-based Arbiter PUF for Improved Resilience Against Modeling Attacks</div>
+          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Aparna Sethia, Diksha Shekhawat, Jaya Dofe, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">40th International Conference on VLSI Design (VLSID), Bengaluru, India<span class="yr">2027</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes an arbiter PUF built from reversible logic gates. The design improves resilience against machine learning-based modeling attacks.</p></div></div>
+        </div>
+
+        <div class="pub rv" data-kind="conference" tabindex="0">
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge rev">Accepted</span></div>
+          <div class="pub-title">A Unified High-Throughput 192/256-bit CAMELLIA Architecture for Secure Data Communication</div>
+          <div class="pub-authors">Aryan Choudhary, <span class="me">Jugal Gandhi</span>, Diksha Shekhawat, and Jai Gopal Pandey</div>
+          <div class="pub-venue">40th International Conference on VLSI Design (VLSID), Bengaluru, India<span class="yr">2027</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a unified CAMELLIA block cipher architecture that supports 192-bit and 256-bit keys for high-throughput data communication.</p></div></div>
+        </div>
+
+        <div class="pub rv" data-kind="conference" tabindex="0">
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge rev">Accepted</span></div>
+          <div class="pub-title">An Energy-Efficient Weight-Stationary NPU Architecture for Accelerated Edge CNN Inference</div>
+          <div class="pub-authors">Mahir Pandey, Rishabh Jain, Aditya Malviya, Parth Agarwal, Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">40th International Conference on VLSI Design (VLSID), Bengaluru, India<span class="yr">2027</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a weight-stationary INT8 NPU for edge CNN inference. The design reaches 98.20% MNIST accuracy at 1.09 GOPS/W.</p></div></div>
+        </div>
+
+        <div class="pub rv" data-kind="conference" tabindex="0">
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge rev">Accepted</span></div>
+          <div class="pub-title">A Parameterized Decoder Architecture with One-hot Regime Extraction for Posit Arithmetic Units</div>
+          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">IEEE International Symposium on Embedded Multicore/Many-core Systems-on-Chip (MCSoC), Shanghai, China<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes a parameterized posit decoder that extracts the regime field with one-hot encoding.</p></div></div>
+        </div>
+
+        <div class="pub rv" data-kind="conference" tabindex="0">
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge rev">Accepted</span></div>
+          <div class="pub-title">Securing Posit Arithmetic Units using Logic Obfuscation for Hardware Integrity Protection</div>
+          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, M. Santosh, Jaya Dofe, John L. Gustafson, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">International Conference on Next Generation Arithmetic (CoNGA), Illinois, USA<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Applies logic obfuscation to posit arithmetic units to protect hardware integrity.</p></div></div>
+        </div>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/VDAT72243.2026.11704549" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">A UVMF-based Security-aware Functional Verification Framework for AES-256 Hardware IP</div>
+          <div class="pub-authors">Ayush Modi, Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, M. Santosh, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">30th IEEE International Symposium on VLSI Design and Test (VDAT), Noida, India<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a UVMF-based functional verification framework with security-aware checks for an AES-256 hardware IP.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/VDAT72243.2026.11704600" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">A Unified UVM Framework for Accelerated Verification of Block Cipher IP Cores</div>
+          <div class="pub-authors">Harsh Singh, Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Saurabh Jain, M. Santosh, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">30th IEEE International Symposium on VLSI Design and Test (VDAT), Noida, India<span class="yr">2026</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a unified UVM framework that accelerates functional verification of block cipher IP cores.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/ISQED69900.2026.11534654" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span><span class="badge flag">Flagship</span></div>
           <div class="pub-title">A Low-overhead Dilithium-NTT Architecture using Accelerated K-RED Modular Reduction Unit</div>
           <div class="pub-authors">Harsh Gupta, Aryan Goyal, Paranjay Dhadwal, <span class="me">Jugal Gandhi</span>, Diksha Shekhawat, and Jai Gopal Pandey</div>
           <div class="pub-venue">27th International Symposium on Quality Electronic Design (ISQED), San Francisco, USA<span class="yr">2026</span></div>
-          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes a low-overhead NTT architecture for the Dilithium signature scheme with a K-RED modular reduction unit. The design improves area and timing efficiency.</p></div></div>
-        </div>
-
-        <div class="pub rv" data-kind="conference" tabindex="0">
-          <div class="badges"><span class="badge conf">Conference</span></div>
-          <div class="pub-title">Breaking the Quire Bottleneck: A Posit MAC Architecture with Reduced Adder Complexity</div>
-          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Jai Gopal Pandey, and Chandra Shekhar</div>
-          <div class="pub-venue">International Conference on Next Generation Arithmetic (CoNGA), USA<span class="yr">2025</span></div>
-          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Reduces the hardware cost of the posit quire with a low-complexity accumulator design. The design lowers FPGA resource utilization and preserves arithmetic precision.</p></div></div>
-        </div>
-
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/11244518/" target="_blank" rel="noopener">
-          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
-          <div class="badges"><span class="badge conf">Conference</span><span class="badge flag">Flagship</span></div>
-          <div class="pub-title">Parameterized Low-overhead Data Conversion Architectures for Posit Arithmetic</div>
-          <div class="pub-authors">Diksha Shekhawat, Pangoria Manashvi Rahul, Vaishak Sreejith, <span class="me">Jugal Gandhi</span>, Jai Gopal Pandey, and Chandra Shekhar</div>
-          <div class="pub-venue">68th IEEE International Midwest Symposium on Circuits and Systems (MWSCAS), Michigan, USA<span class="yr">2025</span></div>
-          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes parameterized posit conversion units with optimized regime and exponent computation. The design improves datapath efficiency and lowers hardware overhead.</p></div></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes a low-overhead NTT architecture for the Dilithium signature scheme with a K-RED modular reduction unit. The design improves the area-delay product by 14% and uses 12% fewer LUTs.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/11043665" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/ISCAS56072.2025.11043665" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span><span class="badge flag">Flagship</span></div>
           <div class="pub-title">DyLock: A Dynamic Key-based SAT and Structural Attacks Resilient Low-overhead Logic Locking</div>
@@ -1021,7 +1148,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a dynamic key-based logic locking technique with low design overhead. A nonlinear substitution-based key generator produces a dynamic key sequence from static key bits. The technique improves resilience to SAT and structural attacks.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10900634" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/VLSID64188.2025.00037" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">SHAKTI: Securing Hardware IPs by Cascade Gated Multiplexer-based Logic Obfuscation</div>
@@ -1030,7 +1157,52 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes key-controlled cascade gated MUX-based locking (SHAKTI) and its variant SHAKTI+. A daisy-chained MUX structure improves attack resilience at low resource overhead.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10915359" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/MWSCAS53549.2025.11244518" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span><span class="badge flag">Flagship</span></div>
+          <div class="pub-title">Parameterized Low-overhead Data Conversion Architectures for Posit Arithmetic</div>
+          <div class="pub-authors">Diksha Shekhawat, Pangoria Manashvi Rahul, Vaishak Sreejith, <span class="me">Jugal Gandhi</span>, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">68th IEEE International Midwest Symposium on Circuits and Systems (MWSCAS), Michigan, USA<span class="yr">2025</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes parameterized posit conversion units with optimized regime and exponent computation. The design improves datapath efficiency and lowers hardware overhead.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1007/978-3-032-29257-5_2" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">Breaking the Quire Bottleneck: A Posit MAC Architecture with Reduced Adder Complexity</div>
+          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Jai Gopal Pandey, and Chandra Shekhar</div>
+          <div class="pub-venue">International Conference on Next Generation Arithmetic (CoNGA), St. Louis, USA<span class="yr">2025</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Reduces the hardware cost of the posit quire with a low-complexity accumulator design. The design lowers FPGA resource utilization and preserves arithmetic precision.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/iSES67504.2025.00083" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">A RISC-V SoC with an Integrated CORDIC Coprocessor for Improved Trigonometric Efficiency</div>
+          <div class="pub-authors">Vaibhav Malik, Vipul Bansal, Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, and Jai Gopal Pandey</div>
+          <div class="pub-venue">IEEE International Symposium on Smart Electronic Systems (iSES), Jaipur, India<span class="yr">2025</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Integrates a CORDIC coprocessor into a RISC-V SoC to improve the efficiency of trigonometric computation.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/iSES67504.2025.00082" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">Fast-Track Functional Verification Framework for Next-Generation IP Cores</div>
+          <div class="pub-authors">Anirban Nayak, <span class="me">Jugal Gandhi</span>, Saurabh Jain, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">IEEE International Symposium on Smart Electronic Systems (iSES), Jaipur, India<span class="yr">2025</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents a functional verification framework that shortens the verification cycle of next-generation IP cores.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/PKIA67529.2025.11347296" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">An HLS-driven Architectural Design for the PRESENT Lightweight Block Cipher</div>
+          <div class="pub-authors">Atul M., Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">6th IEEE International Conference on Public Key Infrastructure and its Applications (PKIA), Bengaluru, India<span class="yr">2025</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Uses high-level synthesis to design a hardware architecture for the PRESENT lightweight block cipher.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/ATS64447.2024.10915359" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">Large Language Model Driven Logic Locking: A Generative Approach to Secure IC Design</div>
@@ -1039,7 +1211,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents an iterative prompt-based framework that refines a generated netlist over multiple iterations into an obfuscated design.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10819542" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/MCSoC64144.2024.00047" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">Emerging Frontiers and Limitations of Logic Locking for Secure IC Design</div>
@@ -1048,7 +1220,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Examines the principles of logic locking and its role against reverse engineering. The paper also reviews the evolving contest between locking defenses and attacks.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10483479" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/VLSID60093.2024.00097" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">SAT and SCOPE Attacks on Deceptive Multiplexer Logic Locking</div>
@@ -1057,7 +1229,25 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Evaluates deceptive MUX (D-MUX) logic locking against the oracle-guided SAT attack and the oracle-less SCOPE attack.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10467075" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1007/978-981-97-3756-7_16" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">LightLock: Ensuring Hardware IP Security in IoT Environment with Lightweight Logic Locking</div>
+          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">VLSI for Embedded Intelligence (VDAT 2023), Lecture Notes in Electrical Engineering, Springer<span class="yr">2024</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Applies lightweight logic locking to IoT hardware IPs with a confidential on-chip key for secure encryption and decryption.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1007/978-981-97-3756-7_25" target="_blank" rel="noopener">
+          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
+          <div class="badges"><span class="badge conf">Conference</span></div>
+          <div class="pub-title">A NAND Flash Memory Controller for Energy-Constrained Edge Computing Applications</div>
+          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Ranjeeth Sekhar C. B., M. Santosh, and Jai Gopal Pandey</div>
+          <div class="pub-venue">VLSI for Embedded Intelligence (VDAT 2023), Lecture Notes in Electrical Engineering, Springer<span class="yr">2024</span></div>
+          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents the architecture and hardware implementation of a memory interface controller for a NAND flash device.</p></div></div>
+        </a>
+
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/iSES58672.2023.00071" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">Security Evaluation of Lightweight SBoxes</div>
@@ -1066,65 +1256,32 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Evaluates the non-linearity and algebraic degree of lightweight S-boxes. The analysis assesses their resistance to linear and differential cryptanalysis.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://ieeexplore.ieee.org/abstract/document/10509927" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1109/APCCAS60141.2023.00030" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">LOKI: A Secure FPGA Prototyping of IoT IP with Lightweight Logic Locking</div>
           <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Hyderabad, India<span class="yr">2023</span></div>
+          <div class="pub-venue">19th IEEE Asia Pacific Conference on Circuits and Systems (APCCAS), Hyderabad, India<span class="yr">2023</span></div>
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Embeds a secret on-chip key in the design for secure encryption and decryption. Only the correct key yields correct outputs. An incorrect key corrupts the outputs.</p></div></div>
         </a>
 
-        <a class="pub rv" data-kind="conference" href="https://link.springer.com/chapter/10.1007/978-981-97-3756-7_16" target="_blank" rel="noopener">
-          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
-          <div class="badges"><span class="badge conf">Conference</span></div>
-          <div class="pub-title">LightLock: Ensuring Hardware IP Security in IoT Environment with Lightweight Logic Locking</div>
-          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">International Symposium on VLSI Design and Test (VDAT), Pilani, India<span class="yr">2023</span></div>
-          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Applies lightweight logic locking to IoT hardware IPs with a confidential on-chip key for secure encryption and decryption.</p></div></div>
-        </a>
-
-        <a class="pub rv" data-kind="conference" href="https://link.springer.com/chapter/10.1007/978-981-97-3756-7_25" target="_blank" rel="noopener">
-          <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
-          <div class="badges"><span class="badge conf">Conference</span></div>
-          <div class="pub-title">A NAND Flash Memory Controller for Energy-Constrained Edge Computing Applications</div>
-          <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, Ranjeeth Sekhar C. B., M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">International Symposium on VLSI Design and Test (VDAT), Pilani, India<span class="yr">2023</span></div>
-          <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Presents the architecture and hardware implementation of a memory interface controller for a NAND flash device.</p></div></div>
-        </a>
-
-        <a class="pub rv" data-kind="conference" href="https://link.springer.com/chapter/10.1007/978-3-031-32180-1_6" target="_blank" rel="noopener">
+        <a class="pub rv" data-kind="conference" href="https://doi.org/10.1007/978-3-031-32180-1_6" target="_blank" rel="noopener">
           <svg class="ic pub-ext" aria-hidden="true"><use href="#i-ext"/></svg>
           <div class="badges"><span class="badge conf">Conference</span></div>
           <div class="pub-title">PHAc: Posit Hardware Accelerator for Efficient Arithmetic Logic Operations</div>
           <div class="pub-authors">Diksha Shekhawat, <span class="me">Jugal Gandhi</span>, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">International Conference on Next Generation Arithmetic (CoNGA), Singapore<span class="yr">2023</span></div>
+          <div class="pub-venue">Next Generation Arithmetic (CoNGA 2023), Lecture Notes in Computer Science, Springer<span class="yr">2023</span></div>
           <div class="reveal-box"><div class="reveal-inner"><p class="pub-scope">Proposes sequential posit adder/subtractor and multiplier architectures that adapt to the operand bit size.</p></div></div>
         </a>
 
         <p class="pub-empty" id="pubEmpty" hidden>No entries in this category.</p>
-      </div>
-
-      <div class="sub-head rv">Journal articles in revision</div>
-      <div class="pub-list">
-        <div class="pub pending rv" tabindex="0">
-          <div class="badges"><span class="badge">Journal Article</span><span class="badge q1">SCI Q1</span><span class="badge rev">In Revision</span></div>
-          <div class="pub-title">KAVACH: A CAD-based Bit-Flip Obfuscation Framework for Hardware Integrity Protection</div>
-          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Nikhil Handa, Diksha Shekhawat, and Jai Gopal Pandey</div>
-          <div class="pub-venue">Computers &amp; Security<span class="yr">2026</span></div>
-        </div>
-        <div class="pub pending rv" tabindex="0">
-          <div class="badges"><span class="badge">Journal Article</span><span class="badge q2">SCI Q2</span><span class="badge rev">In Revision</span></div>
-          <div class="pub-title">Functional Obfuscation of Lightweight Crypto Cores for Improved Security against IP Piracy</div>
-          <div class="pub-authors"><span class="me">Jugal Gandhi</span>, Diksha Shekhawat, Jaya Dofe, M. Santosh, and Jai Gopal Pandey</div>
-          <div class="pub-venue">The Journal of Supercomputing<span class="yr">2026</span></div>
-        </div>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS -->
     <section id="achievements" data-label="Achievements">
       <h2 class="section-title rv">Achievements and grants</h2>
+      <p class="section-lede rv">Two CSIR research fellowships, nine competitive travel grants, and two funded research grants.</p>
       <div class="ach-grid">
         <article class="panel ach rv"><span class="badge conf">Research fellowship, 2022 – 2025</span><div class="ach-title">Senior Research Fellowship (GATE)</div><div class="meta">CSIR-Human Resource Development Group</div><div class="reveal-box"><div class="reveal-inner"><p>Awarded after a three-member national expert evaluation for doctoral research at CSIR-CEERI, Pilani.</p></div></div></article>
         <article class="panel ach rv"><span class="badge conf">Research fellowship, 2020 – 2022</span><div class="ach-title">Junior Research Fellowship (GATE)</div><div class="meta">CSIR-Human Resource Development Group</div><div class="reveal-box"><div class="reveal-inner"><p>Awarded to GATE-qualified B.Tech. graduates for research at CSIR laboratories.</p></div></div></article>
@@ -1134,22 +1291,27 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
         <article class="panel ach rv"><span class="badge flag">Travel grant, 2023</span><div class="ach-title">IEEE CASS Student Travel Grant</div><div class="meta">IEEE Circuits and Systems Society</div><div class="reveal-box"><div class="reveal-inner"><p>Awarded for IEEE APCCAS 2023, Hyderabad, a Region 10 flagship conference of IEEE CASS.</p></div></div></article>
         <article class="panel ach rv"><span class="badge flag">Travel grants, 2023 – 2025</span><div class="ach-title">IEEE VLSID Travel Grant</div><div class="meta">International Conference on VLSI Design (VLSID)</div><div class="reveal-box"><div class="reveal-inner"><p>Competitive grants for research presentations at VLSID 2023, 2024, and 2025.</p></div></div></article>
         <article class="panel ach rv"><span class="badge flag">Travel grants, 2022 – 2023</span><div class="ach-title">VDAT Travel Grant</div><div class="meta">International Symposium on VLSI Design and Test (VDAT)</div><div class="reveal-box"><div class="reveal-inner"><p>Competitive grants for research presentations at VDAT 2022 and 2023.</p></div></div></article>
-        <article class="panel ach rv"><span class="badge q2">University rank holder</span><div class="ach-title">3rd University Rank, B.Tech. Electrical Engineering</div><div class="meta">Charotar University of Science and Technology</div><div class="reveal-box"><div class="reveal-inner"><p>Felicitated in Semesters 1, 3, 5, 6, 7, and 8.</p></div></div></article>
+        <article class="panel ach rv"><span class="badge pat">Research grants, 2023 and 2025</span><div class="ach-title">Sponsored Research Grant Writing</div><div class="meta">ANRF (2023) and MeitY (2025)</div><div class="reveal-box"><div class="reveal-inner"><p>Contributed to two funded research grants on hardware obfuscation. Drafted the technical objectives, the work plan, and the preliminary results.</p></div></div></article>
+        <article class="panel ach rv"><span class="badge conf">National examinations</span><div class="ach-title">GATE 2019 and GATE 2020</div><div class="meta">Graduate Aptitude Test in Engineering, Electrical Engineering</div><div class="reveal-box"><div class="reveal-inner"><p>Qualified GATE in Electrical Engineering in two consecutive years.</p></div></div></article>
+        <article class="panel ach rv"><span class="badge q2">University rank holder</span><div class="ach-title">3rd University Rank, B.Tech. Electrical Engineering</div><div class="meta">Charotar University of Science and Technology</div><div class="reveal-box"><div class="reveal-inner"><p>Graduated with a CGPA of 9.83/10 and the 3rd university rank.</p></div></div></article>
+        <article class="panel ach rv"><span class="badge q2">Merit awards, 2015 – 2019</span><div class="ach-title">CHARUSAT University Merit Awards</div><div class="meta">Charotar University of Science and Technology</div><div class="reveal-box"><div class="reveal-inner"><p>Secured the 1st rank in Semester 7, the 2nd rank in Semesters 5 and 6, and the 3rd rank in Semesters 1 and 4.</p></div></div></article>
       </div>
     </section>
 
     <!-- SERVICE -->
     <section id="service" data-label="Service">
       <h2 class="section-title rv">Voluntary services</h2>
-      <p class="section-lede rv">I review manuscripts for the following conferences and journals.</p>
+      <p class="section-lede rv">I review manuscripts for the following journals and conferences, and I serve on technical program committees.</p>
       <div class="service-grid">
-        <article class="panel service-card rv"><img src="images/IEEE.png" alt="IEEE" class="service-logo" loading="lazy" decoding="async"><h3>IEEE conferences</h3><ul class="plain-list"><li>ISCAS 2024, 2025, 2026</li><li>MWSCAS 2025</li><li>RASSE 2025</li></ul></article>
+        <article class="panel service-card rv"><img src="images/IEEE.png" alt="IEEE" class="service-logo" loading="lazy" decoding="async"><h3>IEEE conferences</h3><ul class="plain-list"><li>ISCAS 2024, 2025, 2026, 2027</li><li>MWSCAS 2025, 2026</li><li>RASSE 2025, 2026</li><li>ISSE 2026</li><li>iSES 2025</li></ul></article>
         <article class="panel service-card rv"><img src="images/elsevier_logo.png" alt="Elsevier" class="service-logo" loading="lazy" decoding="async"><h3>Elsevier journals</h3><ul class="plain-list"><li>Journal of Information Security and Applications</li><li>Microelectronics Journal</li><li>Memories – Materials, Devices, Circuits and Systems</li></ul></article>
         <article class="panel service-card rv"><img src="images/springer-logo.png" alt="Springer" class="service-logo" loading="lazy" decoding="async"><h3>Springer journals</h3><ul class="plain-list"><li>The Journal of Supercomputing</li><li>Scientific Reports</li></ul></article>
       </div>
-      <div class="two-col">
+      <div class="two-col quad">
+        <article class="panel rv"><h3>Technical program committees</h3><ul class="plain-list"><li>IEEE MCSoC 2026, 2027</li><li>SysCon 2027</li></ul></article>
+        <article class="panel rv"><h3>Invited talk</h3><ul class="plain-list"><li>“Smart Tech, Safe Choices – Exploring the Safe and Responsible Use of AI,” CSIR-CEERI, Pilani, February 2026</li></ul></article>
         <article class="panel rv"><h3>IEEE membership</h3><ul class="plain-list"><li>Graduate Student Member, IEEE (2021 – Present)</li><li>IEEE Young Professionals (2021 – Present)</li><li>IEEE Circuits and Systems Society (2024 – Present)</li><li>IEEE Computer Society (2024 – Present)</li></ul></article>
-        <article class="panel rv"><h3>Academic outreach</h3><ul class="plain-list"><li>Science communicator and technology demonstrator, CSIR outreach programme</li><li>Mentor to graduate and post-graduate research scholars</li><li>Volunteer, AESDP Workshop on Advanced Electronics Systems Design, CSIR-CEERI</li></ul></article>
+        <article class="panel rv"><h3>Academic outreach</h3><ul class="plain-list"><li>Hands-on VLSI systems demonstrations at CSIR outreach programmes</li><li>Mentor to graduate and post-graduate research scholars</li><li>Volunteer, AESDP Workshop on Advanced Electronics Systems Design, CSIR-CEERI</li></ul></article>
       </div>
     </section>
 
@@ -1160,10 +1322,10 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
         <h3>Academic mentors</h3>
         <div class="cr-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg class="ic"><use href="#i-right"/></svg></button></div>
         <div class="cr-track" tabindex="0" aria-label="Endorsements from academic mentors">
-          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">JGP</div><div><div class="cr-name">Dr. Jai Gopal Pandey</div><div class="cr-role">Sr. Principal Scientist, CSIR-CEERI, Pilani</div></div></div><p class="cr-quote">“Jugal has demonstrated exceptional depth in hardware security research. His work on the KAVACH framework and IEEE flagship conference contributions reflect a researcher who independently drives ideas from formulation to silicon-level validation.”</p></article>
-          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">JD</div><div><div class="cr-name">Dr. Jaya Dofe</div><div class="cr-role">Professor, California State University, Fullerton</div></div></div><p class="cr-quote">“His ability to engage with international research problems, present at IEEE ISCAS London, and co-author across institutions speaks to both his technical maturity and collaborative nature. He will be a strong asset to any research group.”</p></article>
+          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">JGP</div><div><div class="cr-name">Dr. Jai Gopal Pandey</div><div class="cr-role">Scientist-F, CSIR-CEERI, Pilani</div></div></div><p class="cr-quote">“Jugal has demonstrated exceptional depth in hardware security research. His work on the KAVACH framework and IEEE flagship conference contributions reflect a researcher who independently drives ideas from formulation to silicon-level validation.”</p></article>
+          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">JD</div><div><div class="cr-name">Prof. (Dr.) Jaya Dofe</div><div class="cr-role">Associate Professor, California State University, Fullerton</div></div></div><p class="cr-quote">“His ability to engage with international research problems, present at IEEE ISCAS London, and co-author across institutions speaks to both his technical maturity and collaborative nature. He will be a strong asset to any research group.”</p></article>
           <article class="panel cr-card"><div class="cr-top"><div class="cr-av">MS</div><div><div class="cr-name">Mr. M. Santosh</div><div class="cr-role">Sr. Principal Scientist, CSIR-CEERI, Pilani</div></div></div><p class="cr-quote">“Working alongside Jugal over several years, his meticulous approach to RTL design and understanding of security vulnerabilities at the netlist level has directly strengthened our group's research output. He takes ownership of problems and sees them through.”</p></article>
-          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">NP</div><div><div class="cr-name">Prof. (Dr.) Nilay Patel</div><div class="cr-role">Head, Dept. of EE, CHARUSAT</div></div></div><p class="cr-quote">“Jugal was among the most driven students I have mentored at CHARUSAT. Securing 3rd University Rank across multiple semesters while showing genuine curiosity in hardware design — his PhD trajectory has fully validated that potential.”</p></article>
+          <article class="panel cr-card"><div class="cr-top"><div class="cr-av">NP</div><div><div class="cr-name">Prof. (Dr.) Nilay Patel</div><div class="cr-role">Professor &amp; Head (EE), CHARUSAT University</div></div></div><p class="cr-quote">“Jugal was among the most driven students I have mentored at CHARUSAT. Securing 3rd University Rank across multiple semesters while showing genuine curiosity in hardware design — his PhD trajectory has fully validated that potential.”</p></article>
         </div>
       </div>
       <div class="carousel rv">
@@ -1705,11 +1867,11 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
 
   /* ---------- Chat assistant ---------- */
   var qa = [
-    { q: 'Research focus', a: 'My research protects hardware IP with <b>logic locking</b>. It covers oracle-less structural attacks, gate- and RTL-level defenses, PUF-based key generation, ML-guided locking insertion, and CAD-integrated obfuscation.' },
-    { q: 'Current role', a: 'I work as a Project Associate-II in the VLSI Design Lab at <b>CSIR-CEERI, Pilani</b>. I am also a final-year PhD candidate at AcSIR, supervised by Dr. Jai Gopal Pandey.' },
-    { q: 'Key frameworks', a: '<b>KAVACH</b> (CAD-integrated bit-flip obfuscation), <b>ULTRON</b> (oracle-less attack), <b>DyLock</b> (dynamic-key locking), <b>SHAKTI/SHAKTI+</b> (cascade gated MUX locking), and <b>LOKI</b> (lightweight locking for IoT IPs).' },
-    { q: 'Publications', a: statNum('journal') + ' journal articles, ' + statNum('conference') + ' conference papers, and ' + statNum('patent') + ' Indian patent application. Two more journal articles are in revision. <a href="#publications">View the full list</a>.' },
-    { q: 'Tools and skills', a: 'VHDL and Verilog, the Synopsys flow (Design Compiler, IC Compiler II, PrimeTime PX, VCS), Xilinx FPGA platforms, Python and TCL, and SAT-based attack evaluation.' },
+    { q: 'Research focus', a: 'My research protects hardware IP with <b>logic locking</b> in untrusted IC supply chains. It covers SAT-based and GNN-guided attacks, gate- and RTL-level defenses, physical unclonable functions, generative ML-based locking, CAD-integrated obfuscation, and post-quantum cryptographic hardware.' },
+    { q: 'Current role', a: 'I work as a Project Associate-II in the <b>VLSI Design Lab, CSIR-CEERI, Pilani</b>. I submitted my PhD thesis to AcSIR in December 2026. Dr. Jai Gopal Pandey supervised my doctoral research.' },
+    { q: 'Key frameworks', a: '<b>KAVACH</b> (CAD-integrated bit-flip obfuscation), <b>DyLock</b> (dynamic-key locking), <b>SHAKTI/SHAKTI+</b> (cascade gated MUX locking), <b>RE-APUF</b> (reversible logic arbiter PUF), <b>GAN4IP</b> (GAN-based locking pipeline), and <b>LOKI</b> (lightweight locking for IoT IPs).' },
+    { q: 'Publications', a: statNum('journal') + ' journal articles, ' + statNum('conference') + ' conference papers, and ' + statNum('patent') + ' Indian patent application. <a href="#publications">View the full list</a>.' },
+    { q: 'Tools and skills', a: 'VHDL and Verilog, the Synopsys flow (Design Compiler, IC Compiler II, StarRC, PrimeTime-PX), the open-source LibreLane flow on GF180MCU, AMD Xilinx FPGA platforms, Python and TCL, and SAT-based attack evaluation.' },
     { q: 'Contact', a: 'Email <a href="mailto:jugal.gandhi@csir.res.in">jugal.gandhi@csir.res.in</a> or use the <a href="#connect">contact form</a>.' }
   ];
   var chatWin = document.getElementById('chatWindow'), chatBtn = document.getElementById('chatBtn');
