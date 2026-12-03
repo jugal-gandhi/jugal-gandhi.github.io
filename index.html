@@ -423,6 +423,57 @@ a.pub:hover .pub-ext { color: var(--accent); }
 .sub-head::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .pub-empty { color: var(--muted); font-size: .92rem; padding: 12px 0; }
 
+/* Research highlights: mobile-first, container queries adapt each block to its own width */
+.feature-list { display: grid; gap: clamp(16px,2.4vw,24px); }
+.feature { container-type: inline-size; padding: clamp(16px,3vw,32px); }
+.feature .feature-title { font-size: clamp(1.12rem,1.8vw,1.4rem); font-weight: 700; letter-spacing: -.3px; line-height: 1.3; margin: 2px 0 10px; text-wrap: balance; }
+.feature-sum { color: var(--muted); font-size: .97rem; line-height: 1.7; max-width: 72ch; }
+.fig-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 20px 0 22px; align-items: start; }
+.fig { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.fig-btn { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--hairline); background: #fff; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.fig-btn.dark { background: #000; }
+.fig-btn img { width: 100%; height: auto; transition: transform .5s var(--ease); }
+.fig-zoom { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(10,10,20,.62); color: #fff; opacity: .85; transition: opacity .2s ease; }
+.fig-zoom .ic { width: 16px; height: 16px; }
+@media (hover: hover) { .fig-btn:hover img { transform: scale(1.025); } .fig-zoom { opacity: 0; } .fig-btn:hover .fig-zoom, .fig-btn:focus-visible .fig-zoom { opacity: 1; } }
+.fig figcaption { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+.feature-body { display: grid; gap: 20px; }
+.h-label { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0 0 10px; }
+.steps { list-style: none; counter-reset: st; display: grid; gap: 10px; }
+.steps li { counter-increment: st; position: relative; padding-left: 34px; font-size: .93rem; line-height: 1.55; }
+.steps li::before { content: counter(st); position: absolute; left: 0; top: .05em; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: .74rem; font-weight: 700; }
+.specs { display: flex; flex-wrap: wrap; gap: 8px; }
+.spec { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-strong); font-size: .82rem; color: var(--muted); line-height: 1.35; }
+.spec b { color: var(--text); font-weight: 700; }
+.feature-split { display: grid; gap: 20px; margin-top: 18px; }
+.feature-split .fig-grid, .feature-split > .fig { margin: 0; }
+.feature-text .feature-sum { margin-bottom: 20px; }
+.feature-text .steps { margin-bottom: 20px; }
+@container (min-width: 600px) {
+  .fig-grid.two { grid-template-columns: 1fr .908fr; }          /* equal heights: layout 1:1, pin-out 0.908:1 */
+  .fig-grid.sca { grid-template-columns: 1fr 1fr; }
+  .fig-grid.sca .fig:first-child { grid-column: 1 / -1; }
+  .feature-body { grid-template-columns: 1.3fr 1fr; gap: 28px; }
+}
+@container (min-width: 820px) {
+  .fig-grid.sca { grid-template-columns: 1.42fr 1fr 1fr; }      /* equal heights: photo 1.775:1, plots 1.25:1 */
+  .fig-grid.sca .fig:first-child { grid-column: auto; }
+  .feature-split { grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+}
+
+/* Figure viewer (native dialog, no library) */
+.lightbox { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(96vw, 1500px); max-height: 94dvh; overflow: visible; color: #fff; }
+.lightbox::backdrop { background: rgba(4,6,12,.86); }
+.lb-frame { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-img { display: block; width: auto; max-width: min(96vw, 1500px); max-height: calc(94dvh - 56px); object-fit: contain; border-radius: 10px; background: #fff; }
+.lb-cap { font-size: .86rem; line-height: 1.45; max-width: 80ch; text-align: center; color: #d7dbe6; padding: 0 12px; }
+.lb-close { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
+.lb-close:hover { background: rgba(255,255,255,.26); }
+.lightbox[open] .lb-frame { animation: lbIn .3s var(--ease); }
+@keyframes lbIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.lite .lightbox[open] .lb-frame { animation: none; }
+.lite .fig-btn img { transform: none !important; }
+
 /* Achievements, service */
 .ach-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 14px; align-items: start; }
 .ach { position: relative; }
@@ -604,7 +655,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
   .js .sidebar, .js .main-content, .js .profile-img, .js .sidebar-name { opacity: 1 !important; }
 }
 @media print {
-  #crossfield, .rail, #scroll-bar, .chat-btn, .chat-window, #page-loader, .nav-menu, .theme-switch-wrapper, .mobile-nav-toggle, .quick-links { display: none !important; }
+  #crossfield, .rail, #scroll-bar, .lightbox, .fig-zoom, .chat-btn, .chat-window, #page-loader, .nav-menu, .theme-switch-wrapper, .mobile-nav-toggle, .quick-links { display: none !important; }
   .sidebar { position: static; width: 100%; height: auto; }
   .main-content { margin: 0; }
   .rv { opacity: 1 !important; transform: none !important; }
@@ -721,6 +772,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
     <button class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="navMenu"><svg class="ic"><use href="#i-menu"/></svg><span>Menu</span></button>
     <nav class="nav-menu" id="navMenu" aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#highlights">Highlights</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -758,6 +810,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
       </div>
 
       <div class="quick-links rv">
+        <a class="chip-link" href="#highlights">Research Highlights</a>
         <a class="chip-link" href="#education">Education</a>
         <a class="chip-link" href="#experience">Experience</a>
         <a class="chip-link" href="#skills">Skills</a>
@@ -771,6 +824,91 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
         <div class="stat"><b data-count="conference">23</b><span>Conference papers</span></div>
         <div class="stat"><b data-count="patent">1</b><span>Patent filed</span></div>
         <div class="stat"><b data-years="2020">6+</b><span>Years in research</span></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH HIGHLIGHTS -->
+    <section id="highlights" data-label="Highlights">
+      <h2 class="section-title rv">Research highlights</h2>
+      <p class="section-lede rv">Three hardware demonstrators cover chip layout, FPGA prototyping, and side-channel security evaluation. Select any figure to enlarge it.</p>
+      <div class="feature-list">
+      <article class="panel feature rv" id="feat-prime">
+        <div class="badges"><span class="badge conf">Physical design</span><span class="badge flag">GF180MCU</span><span class="badge">RTL-to-GDSII</span></div>
+        <h3 class="feature-title">PRIME: A RISC-V SoC with an Integrated Posit Decoder</h3>
+        <p class="feature-sum">PRIME is a RISC-V system-on-chip that places a proposed posit decoder beside a PicoRV32 core. The complete SoC follows an RTL-to-GDSII flow on the open-source GF180MCU process. The post-layout decoder reduces energy per decode by 43.7%.</p>
+        <div class="fig-grid two">
+          <figure class="fig">
+            <a class="fig-btn" href="images/research/prime-layout-1162.webp" aria-label="Enlarge: Post-layout die of the PRIME SoC with SRAM banks, a PicoRV32 core, a posit decoder, a DSP array, and a SIMD ALU">
+              <img src="images/research/prime-layout-800.webp" srcset="images/research/prime-layout-480.webp 480w, images/research/prime-layout-800.webp 800w, images/research/prime-layout-1162.webp 1162w" sizes="(min-width: 2400px) 600px, (min-width: 1800px) 530px, (min-width: 1024px) 480px, (min-width: 600px) 46vw, 92vw" width="1162" height="1164" alt="Post-layout die of the PRIME SoC with SRAM banks, a PicoRV32 core, a posit decoder, a DSP array, and a SIMD ALU" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Post-layout die (3602 µm × 3602 µm). The posit decoder sits next to the PicoRV32 core.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="fig-btn" href="images/research/prime-pinout-1600.webp" aria-label="Enlarge: Pin-out and floorplan of the PRIME SoC with 40 pads and the core power ring">
+              <img src="images/research/prime-pinout-960.webp" srcset="images/research/prime-pinout-560.webp 560w, images/research/prime-pinout-960.webp 960w, images/research/prime-pinout-1600.webp 1600w" sizes="(min-width: 2400px) 600px, (min-width: 1800px) 530px, (min-width: 1024px) 480px, (min-width: 600px) 46vw, 92vw" width="1600" height="1762" alt="Pin-out and floorplan of the PRIME SoC with 40 pads and the core power ring" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Pin-out and floorplan with 40 pads, a 25 µm core power ring, and the SoC blocks.</figcaption>
+          </figure>
+        </div>
+        <div class="feature-body">
+          <div><div class="h-label">How it works</div><ol class="steps"><li>The PicoRV32 core (RV32IMC) fetches its program from external flash memory through a quad-SPI controller.</li><li>The core passes 32-bit posit operands to the proposed posit decoder.</li><li>The decoder extracts the sign, regime, exponent, and fraction fields with one-hot regime extraction.</li><li>Four 16×16 MAC units and a SIMD ALU perform the multiply-accumulate and vector operations.</li><li>Two 2 KB SRAM banks hold program and scratch data. A UART returns the results to the host.</li></ol></div>
+          <div><div class="h-label">Key facts</div><div class="specs"><span class="spec"><b>3.602 × 3.602 mm</b> die</span><span class="spec"><b>40</b> I/O pads</span><span class="spec"><b>PicoRV32</b> RV32IMC core</span><span class="spec"><b>posit⟨32,2⟩</b> decoder</span><span class="spec"><b>−43.7%</b> energy per decode</span><span class="spec"><b>LibreLane</b> open-source flow</span></div></div>
+        </div>
+      </article>
+      <article class="panel feature rv" id="feat-dilithium">
+        <div class="badges"><span class="badge conf">Post-quantum cryptography</span><span class="badge flag">NIST FIPS 204</span><span class="badge">FPGA prototype</span></div>
+        <h3 class="feature-title">Secure Board-to-Board Communication with CRYSTALS-Dilithium</h3>
+        <div class="feature-split">
+          <figure class="fig">
+            <a class="fig-btn" href="images/research/dilithium-demo-1672.webp" aria-label="Enlarge: Two Xilinx Zynq FPGA boards connected by a wired link, each with an OLED status display">
+              <img src="images/research/dilithium-demo-1000.webp" srcset="images/research/dilithium-demo-640.webp 640w, images/research/dilithium-demo-1000.webp 1000w, images/research/dilithium-demo-1672.webp 1672w" sizes="(min-width: 2400px) 620px, (min-width: 1800px) 560px, (min-width: 1024px) 500px, 92vw" width="1672" height="941" alt="Two Xilinx Zynq FPGA boards connected by a wired link, each with an OLED status display" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Transmitter (left) and receiver (right) FPGA boards with OLED status displays and a wired data link.</figcaption>
+          </figure>
+          <div class="feature-text">
+            <p class="feature-sum">Two FPGA boards exchange signed messages with CRYSTALS-Dilithium. NIST standardized this lattice-based signature scheme as ML-DSA in FIPS 204. The receiver accepts a message only after its signature verifies. The deployed engine operates at 3 ms latency.</p>
+            <div class="h-label">How it works</div>
+            <ol class="steps"><li>The transmitter FPGA signs the message with its Dilithium private key.</li><li>The transmitter sends the message and its signature over a wired board-to-board link.</li><li>The receiver FPGA verifies the signature with the public key of the transmitter.</li><li>The OLED displays show the message, the signature, and the authentication result.</li></ol>
+            <div class="h-label">Key facts</div>
+            <div class="specs"><span class="spec"><b>ML-DSA</b> (FIPS 204)</span><span class="spec"><b>2</b> Zynq FPGA boards</span><span class="spec"><b>3 ms</b> latency</span><span class="spec">Authentication and integrity</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="panel feature rv" id="feat-sca">
+        <div class="badges"><span class="badge conf">Hardware security</span><span class="badge flag">Side-channel analysis</span><span class="badge">ChipWhisperer</span></div>
+        <h3 class="feature-title">Power Side-Channel Evaluation of Crypto Cores</h3>
+        <p class="feature-sum">A ChipWhisperer-Husky capture setup evaluates crypto hardware against power analysis attacks. The setup measures the FPGA core supply (VCC_INT) during each encryption of the target crypto core. Correlation power analysis (CPA) then ranks every key guess against the captured traces.</p>
+        <div class="fig-grid sca">
+          <figure class="fig">
+            <a class="fig-btn dark" href="images/research/sca-setup-1200.webp" aria-label="Enlarge: ChipWhisperer-Husky connected to an FPGA target board with a power probe on VCC_INT">
+              <img src="images/research/sca-setup-640.webp" srcset="images/research/sca-setup-640.webp 640w, images/research/sca-setup-1200.webp 1200w" sizes="(min-width: 2400px) 470px, (min-width: 1800px) 420px, (min-width: 1024px) 380px, 92vw" width="1200" height="676" alt="ChipWhisperer-Husky connected to an FPGA target board with a power probe on VCC_INT" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Capture setup: FPGA target, VCC_INT power probe, and ChipWhisperer-Husky.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="fig-btn" href="images/research/sca-corr-time-1200.webp" aria-label="Enlarge: Plot of correlation against time samples for 16 subkeys">
+              <img src="images/research/sca-corr-time-800.webp" srcset="images/research/sca-corr-time-480.webp 480w, images/research/sca-corr-time-800.webp 800w, images/research/sca-corr-time-1200.webp 1200w" sizes="(min-width: 2400px) 330px, (min-width: 1024px) 280px, (min-width: 600px) 46vw, 92vw" width="1200" height="960" alt="Plot of correlation against time samples for 16 subkeys" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Correlation vs. time: correct subkeys (colour) peak at the leaking samples. Wrong guesses (black) stay near the noise floor.</figcaption>
+          </figure>
+          <figure class="fig">
+            <a class="fig-btn" href="images/research/sca-corr-traces-1200.webp" aria-label="Enlarge: Plot of correlation against the number of traces for 16 subkeys">
+              <img src="images/research/sca-corr-traces-800.webp" srcset="images/research/sca-corr-traces-480.webp 480w, images/research/sca-corr-traces-800.webp 800w, images/research/sca-corr-traces-1200.webp 1200w" sizes="(min-width: 2400px) 330px, (min-width: 1024px) 280px, (min-width: 600px) 46vw, 92vw" width="1200" height="960" alt="Plot of correlation against the number of traces for 16 subkeys" loading="lazy" decoding="async">
+              <span class="fig-zoom" aria-hidden="true"><svg class="ic"><use href="#i-zoom"/></svg></span>
+            </a>
+            <figcaption>Correlation vs. traces: correct subkeys separate from wrong guesses as the trace count grows to 5,000.</figcaption>
+          </figure>
+        </div>
+        <div class="feature-body">
+          <div><div class="h-label">How it works</div><ol class="steps"><li>The FPGA target runs the crypto core on known plaintexts.</li><li>The ChipWhisperer-Husky records one VCC_INT power trace for each encryption.</li><li>CPA correlates each trace with a leakage model for every guess of each key byte.</li><li>The correct guess for each of the 16 subkeys produces a distinct correlation peak.</li></ol></div>
+          <div><div class="h-label">Key facts</div><div class="specs"><span class="spec"><b>ChipWhisperer-Husky</b> capture</span><span class="spec"><b>CPA</b> attack</span><span class="spec"><b>16</b> subkeys</span><span class="spec"><b>5,000</b> traces</span></div></div>
+        </div>
+      </article>
       </div>
     </section>
 
@@ -1366,6 +1504,11 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
   </div></main>
 </div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Figure viewer">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close figure"><svg class="ic"><use href="#i-close"/></svg></button>
+  <div class="lb-frame"><img class="lb-img" id="lbImg" alt=""><p class="lb-cap" id="lbCap"></p></div>
+</dialog>
+
 <button class="chat-btn" id="chatBtn" aria-label="Open research assistant" aria-expanded="false" aria-controls="chatWindow"><svg class="ic"><use href="#i-chat"/></svg></button>
 <div class="chat-window" id="chatWindow" role="dialog" aria-label="Research assistant">
   <div class="chat-header">
@@ -1573,6 +1716,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
   var PAL = {
     light: {                                        /* all tints stay light; no dark tones */
       about:        ['#f0f2f5', '0,113,227'],       /* base canvas, brand blue       */
+      highlights:   ['#eef1f5', '29,158,117'],      /* lab green, hardware demos     */
       education:    ['#eef1f6', '58,86,170'],       /* academic navy glow            */
       experience:   ['#edf1f6', '0,113,227'],       /* slate blue, professional      */
       skills:       ['#eef2f5', '20,110,140'],      /* steel teal, technical         */
@@ -1584,6 +1728,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
     },
     dark: {                                         /* all tints stay dark           */
       about:        ['#0a0a0f', '77,166,255'],
+      highlights:   ['#090d0f', '40,170,130'],
       education:    ['#0a0b12', '100,125,230'],
       experience:   ['#090c14', '77,166,255'],
       skills:       ['#090d12', '40,160,190'],
@@ -1865,6 +2010,24 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
 
   function statNum(k) { var el = document.querySelector('[data-count="' + k + '"]'); return el ? el.dataset.target : counts[k]; }
 
+  /* ---------- Figure viewer: tap or click any research figure to enlarge ---------- */
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  if (lb && typeof lb.showModal === 'function') {
+    document.querySelectorAll('.fig-btn').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var img = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
+        lbImg.src = a.getAttribute('href'); lbImg.alt = img.alt;
+        lbCap.textContent = cap ? cap.textContent : '';
+        lb.showModal();
+      });
+    });
+    function lbClose() { lb.close(); }
+    document.getElementById('lbClose').addEventListener('click', lbClose);
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-frame')) lbClose(); });
+    lb.addEventListener('close', function () { lbImg.removeAttribute('src'); });
+  }
+
   /* ---------- Chat assistant ---------- */
   var qa = [
     { q: 'Research focus', a: 'My research protects hardware IP with <b>logic locking</b> in untrusted IC supply chains. It covers SAT-based and GNN-guided attacks, gate- and RTL-level defenses, physical unclonable functions, generative ML-based locking, CAD-integrated obfuscation, and post-quantum cryptographic hardware.' },
@@ -1883,7 +2046,7 @@ footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 20px;
   }
   chatBtn.addEventListener('click', function () { setChat(!chatWin.classList.contains('active')); });
   document.getElementById('chatClose').addEventListener('click', function () { setChat(false); chatBtn.focus(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chatWin.classList.contains('active')) { setChat(false); chatBtn.focus(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chatWin.classList.contains('active') && !(lb && lb.open)) { setChat(false); chatBtn.focus(); } });
   qa.forEach(function (item) {
     var b = document.createElement('button');
     b.className = 'option-btn'; b.type = 'button'; b.textContent = item.q;
